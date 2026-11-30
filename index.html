@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chenyi He (Shirley) · Maths, finance & a little choreography</title>
+<meta name="description" content="Chenyi He (Shirley), fourth-year mathematics student at the University of Edinburgh. Stochastic modelling, operational research and machine learning for business and finance. Also: K-pop, dance, style, travel.">
+<meta name="theme-color" content="#FAF6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151017" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chenyi He (Shirley)">
+<meta property="og:description" content="Probability by day, choreography by night. Mathematics at the University of Edinburgh.">
+<meta property="og:image" content="https://chenyi-shirley.github.io/assets/photos/seaside.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  /* Set language + theme before first paint to avoid a flash. */
+  (function () {
+    var d = document.documentElement, l, t;
+    try { l = localStorage.getItem('lang'); t = localStorage.getItem('theme'); } catch (e) {}
+    if (l !== 'en' && l !== 'zh') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+    d.dataset.lang = l; d.lang = l === 'zh' ? 'zh-CN' : 'en';
+    if (t === 'light' || t === 'dark') d.dataset.theme = t;
+    d.classList.add('js');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400..700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="assets/photos/seaside.jpg">
+</head>
+<body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Chenyi He, home">
+      <span class="brand-mark">C</span><span class="brand-name">Chenyi He</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#about" data-nav="about"><span class="en">About</span><span class="zh">关于我</span></a>
+      <a href="#experience" data-nav="experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+      <a href="#projects" data-nav="projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+      <a href="#life" data-nav="life"><span class="en">Life</span><span class="zh">生活</span></a>
+      <a href="#ask" data-nav="ask"><span class="en">AI twin</span><span class="zh">AI 分身</span></a>
+      <a href="#contact" data-nav="contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+      <span class="nav-pill" aria-hidden="true"></span>
+    </nav>
+    <div class="nav-tools">
+      <button class="lang-btn" id="langBtn" type="button" data-en-label="Switch to Chinese" data-zh-label="切换到英文" aria-label="Switch language">
+        <span data-l="en">EN</span><span data-l="zh">中</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" data-en-label="Toggle dark mode" data-zh-label="切换深色模式" aria-label="Toggle dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" data-en-label="Menu" data-zh-label="菜单" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-sec="top">
+  <canvas class="walk" id="walk" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-in" style="--i:0">
+        <span class="en">Edinburgh · Mathematics · Year 4</span><span class="zh">爱丁堡大学 · 数学 · 大四</span>
+      </p>
+      <h1 class="hero-title">
+        <span class="line"><span class="en">Hi, I'm <em>Chenyi</em>.</span><span class="zh">你好，我是 <em>Chenyi</em>。</span></span>
+      </h1>
+      <p class="hero-tag hero-in" style="--i:2">
+        <span class="en">Probability by day, <em>choreography</em> by night.</span>
+        <span class="zh">白天算概率，晚上排<em>舞台</em>。</span>
+      </p>
+      <p class="hero-lede hero-in" style="--i:3">
+        <span class="en">Fourth-year mathematics student at the University of Edinburgh, using mathematical and statistical modelling to solve real problems in business and finance. Also goes by Shirley.</span>
+        <span class="zh">爱丁堡大学数学专业大四学生，用数学和统计建模解决商业与金融里的真实问题。英文名 Shirley。</span>
+      </p>
+      <div class="hero-cta hero-in" style="--i:4">
+        <button class="btn primary" type="button" data-open-twin>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+          <span class="en">Ask my AI twin</span><span class="zh">问我的 AI 分身</span>
+        </button>
+        <a class="btn ghost" href="#projects"><span class="en">See my work</span><span class="zh">看看我的项目</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="quick-asks hero-in" style="--i:5">
+        <span class="qa-label"><span class="en">Popular questions</span><span class="zh">大家常问</span></span>
+        <button class="ask-chip" type="button" data-ask="research"><span class="en">What is Chenyi researching?</span><span class="zh">Chenyi 在研究什么？</span></button>
+        <button class="ask-chip" type="button" data-ask="kpop"><span class="en">Who's her favourite K-pop idol?</span><span class="zh">她最喜欢的 K-pop 爱豆是谁？</span></button>
+      </div>
+    </div>
+
+    <figure class="hero-photo hero-in" style="--i:2">
+      <div class="arch tilt">
+        <img src="assets/photos/seaside.jpg" width="960" height="1440" fetchpriority="high"
+             alt="Chenyi smiling in a brown halter top, among trees above a turquoise sea">
+      </div>
+      <span class="sticker s1" aria-hidden="true">dW<sub>t</sub></span>
+      <span class="sticker s2" aria-hidden="true">♪</span>
+      <span class="sticker s3" aria-hidden="true">E[X]</span>
+      <ul class="hero-facts">
+        <li><span class="k"><span class="en">Now</span><span class="zh">现在</span></span><span class="en">High-dim regression for asset pricing</span><span class="zh">资产定价高维回归</span></li>
+        <li><span class="k"><span class="en">Speaks</span><span class="zh">语言</span></span>普通话 · English · 粵語</li>
+        <li><span class="k"><span class="en">Rehearsing</span><span class="zh">排练中</span></span>aespa · KEY</li>
+      </ul>
+    </figure>
+  </div>
+  <div class="wrap hero-foot">
+    <button class="resample" id="resample" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      <span class="en">Resample W(t)</span><span class="zh">重新抽样 W(t)</span>
+    </button>
+    <span class="walk-note"><span class="en">Every visit draws a new Brownian path. Stochastic modelling, live.</span><span class="zh">每次访问都会画出一条新的布朗运动路径，这就是随机建模。</span></span>
+    <a class="scroll-cue" href="#about"><span class="en">Scroll</span><span class="zh">向下</span><i aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about" data-sec="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="chapter rv"><span>01</span><span class="en">About</span><span class="zh">关于我</span></p>
+      <h2 class="rv"><span class="en">Maths that speaks <em>business</em>.</span><span class="zh">会讲<em>商业</em>语言的数学。</span></h2>
+    </header>
+
+    <div class="about-grid">
+      <figure class="polaroid rv tilt">
+        <img src="assets/photos/fern.jpg" width="960" height="1280" loading="lazy" alt="Chenyi wearing a crown of fern leaves, smiling outdoors">
+        <figcaption><span class="en">Fern crown, field-trip mode.</span><span class="zh">蕨叶王冠，出游模式。</span></figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="lead rv"><span class="en">I love using mathematical and statistical modelling to solve <em>real problems</em> in business and finance.</span><span class="zh">我喜欢用数学和统计建模，解决商业和金融中的<em>真实问题</em>。</span></p>
+        <p class="rv"><span class="en">Right now I'm diving into stochastic modelling, operational research and machine learning. I'm also working on a high-dimensional regression project on asset pricing models, looking for an approach that delivers better returns.</span><span class="zh">现在我在深入学习随机建模、运筹学和机器学习，同时在做一个关于资产定价模型的高维回归项目，寻找能带来更好收益的方法。</span></p>
+        <p class="rv"><span class="en">I enjoy talking with people from different cultures and backgrounds. With a solid quantitative background, I can turn the abstract ideas behind statistics and data into plain language that anyone can follow.</span><span class="zh">我喜欢和不同文化、不同背景的人交流。扎实的量化背景让我能把统计和数据背后抽象的想法，讲成人人都听得懂的话。</span></p>
+
+        <div class="focus" data-stagger>
+          <div class="focus-tile rv"><span class="glyph">dX<sub>t</sub> = μdt + σdW<sub>t</sub></span><span class="en">Stochastic modelling</span><span class="zh">随机建模</span></div>
+          <div class="focus-tile rv"><span class="glyph">min c<sup>⊤</sup>x</span><span class="en">Operational research</span><span class="zh">运筹学</span></div>
+          <div class="focus-tile rv"><span class="glyph">ŷ = f<sub>θ</sub>(x)</span><span class="en">Machine learning</span><span class="zh">机器学习</span></div>
+          <div class="focus-tile rv"><span class="glyph">y = Xβ + ε</span><span class="en">Asset pricing</span><span class="zh">资产定价</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-grid" data-stagger>
+      <article class="card edu spot rv">
+        <p class="card-kicker"><span class="en">Education</span><span class="zh">教育背景</span></p>
+        <h3><span class="en">University of Edinburgh</span><span class="zh">爱丁堡大学</span></h3>
+        <p class="muted"><span class="en">BSc (Hons) Mathematics · Sept 2022 – Jul 2027</span><span class="zh">数学理学学士（荣誉）· 2022 年 9 月 – 2027 年 7 月</span></p>
+        <div class="edu-stats">
+          <div><b class="num">1<sup>st</sup></b><span class="en">Predicted First-Class Honours</span><span class="zh">预测一等荣誉学位</span></div>
+          <div><b class="num" data-count="3.77" data-dec="2">3.77</b><span class="en">GPA / 4.0 (WES)</span><span class="zh">GPA / 4.0（WES 认证）</span></div>
+        </div>
+        <p class="card-kicker small"><span class="en">Coursework</span><span class="zh">主修课程</span></p>
+        <ul class="course-list">
+          <li class="done"><span class="en">Statistical Computing</span><span class="zh">统计计算</span></li>
+          <li class="done"><span class="en">Geophysical Data Science</span><span class="zh">地球物理数据科学</span></li>
+          <li class="now"><span class="en">Statistical Case Studies</span><span class="zh">统计案例研究</span></li>
+          <li class="now"><span class="en">Stochastic Modelling</span><span class="zh">随机建模</span></li>
+          <li class="now"><span class="en">Machine Learning in Python</span><span class="zh">Python 机器学习</span></li>
+          <li class="now"><span class="en">Entrepreneurship in Mathematical Sciences</span><span class="zh">数学科学创业</span></li>
+          <li class="now"><span class="en">Fundamentals of Operational Research</span><span class="zh">运筹学基础</span></li>
+          <li class="next"><span class="en">Optimization Methods in Finance</span><span class="zh">金融优化方法</span></li>
+        </ul>
+        <p class="legend"><i class="done"></i><span class="en">Completed</span><span class="zh">已修</span> <i class="now"></i><span class="en">In progress</span><span class="zh">在修</span> <i class="next"></i><span class="en">Planned</span><span class="zh">计划修读</span></p>
+      </article>
+
+      <article class="card awards spot rv">
+        <p class="card-kicker"><span class="en">Honours &amp; awards</span><span class="zh">荣誉与奖项</span></p>
+        <ol class="award-list">
+          <li><span class="en">Edinburgh Global Undergraduate Mathematics Scholarship</span><span class="zh">爱丁堡大学全球本科数学奖学金</span></li>
+          <li><span class="en">ASA DataFest 2026: Honorable Mention for Insights &amp; Visualization</span><span class="zh">ASA DataFest 2026「洞察与可视化」荣誉提名</span></li>
+          <li><span class="en">Edinburgh Award in Maths Outreach</span><span class="zh">Edinburgh Award · 数学外展</span></li>
+          <li><span class="en">Edinburgh Award in Leadership in Student Opportunities</span><span class="zh">Edinburgh Award · 学生机会领导力</span></li>
+        </ol>
+      </article>
+
+      <article class="card langs spot rv">
+        <p class="card-kicker"><span class="en">Languages</span><span class="zh">语言</span></p>
+        <ul class="lang-list">
+          <li><span class="lang-word" lang="zh-CN">普通话</span><span class="en">Mandarin · native</span><span class="zh">母语</span></li>
+          <li><span class="lang-word" lang="en">English</span><span class="en">Proficient</span><span class="zh">英语 · 熟练</span></li>
+          <li><span class="lang-word" lang="zh-HK">粵語</span><span class="en">Cantonese</span><span class="zh">粤语</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="section-asks rv">
+      <span class="qa-label"><span class="en">Ask my twin</span><span class="zh">问问分身</span></span>
+      <button class="ask-chip" type="button" data-ask="research"><span class="en">What is Chenyi researching?</span><span class="zh">Chenyi 在研究什么？</span></button>
+      <button class="ask-chip" type="button" data-ask="languages"><span class="en">Which languages does she speak?</span><span class="zh">她会说哪些语言？</span></button>
+      <button class="ask-chip" type="button" data-ask="awards"><span class="en">What awards has she won?</span><span class="zh">她获得过哪些奖项？</span></button>
+      <button class="go-chip" type="button" data-go="projects"><span class="en">Show me her projects</span><span class="zh">直接看项目</span> →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="sec alt" id="experience" data-sec="experience">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="chapter rv"><span>02</span><span class="en">Experience</span><span class="zh">经历</span></p>
+      <h2 class="rv"><span class="en">Where the maths went to <em>work</em>.</span><span class="zh">数学<em>上岗</em>的地方。</span></h2>
+    </header>
+
+    <ol class="timeline">
+      <li class="tl-item rv">
+        <div class="tl-when"><span class="mono">Jul – Sep 2026</span><span class="tl-place"><span class="en">Hangzhou, China</span><span class="zh">中国 · 杭州</span></span></div>
+        <article class="card tl-card spot">
+          <p class="tl-org">Zhonghui Management Consultation Ltd.</p>
+          <h3><span class="en">Summer Intern · Accounting &amp; Advisory</span><span class="zh">暑期实习生 · 会计与咨询</span></h3>
+          <ul class="bullets">
+            <li><span class="en">Built and cleaned a five-year dataset to benchmark industry and regional compensation, identifying salary patterns and market differentials for a cost-structure and human-capital assessment; turned the findings into visualisations and written insights for a client deliverable.</span><span class="zh">搭建并清洗五年期数据集，对行业和地区薪酬做量化对标，找出薪资规律和市场差异，用于评估成本结构与人力成本；把结论做成可视化和书面洞察，写进客户咨询交付物。</span></li>
+            <li><span class="en">Developed a Python salary-slip automation tool that batch-processes large datasets, generates, splits and encrypts individual slips, and emails each to its recipient. Also reconciled securities statements and validated expense records for two client companies.</span><span class="zh">用 Python 开发工资条自动化工具：批量处理大数据集，生成、拆分并逐一加密个人工资条，再自动发送给对应员工；同时为两家客户公司核对证券对账单、校验费用记录。</span></li>
+            <li><span class="en">Analysed performance-based and equity incentive schemes (design, vesting terms, use cases) to inform training materials and client offerings.</span><span class="zh">分析绩效激励与股权激励方案（方案设计、归属条款、适用场景），为培训材料和客户服务提供支持。</span></li>
+          </ul>
+          <div class="tl-stats">
+            <span><b class="num" data-count="5">5</b><span class="en">years of pay data</span><span class="zh">年薪酬数据</span></span>
+            <span><b class="num" data-count="2">2</b><span class="en">client companies</span><span class="zh">家客户公司</span></span>
+            <span><b class="num">Py</b><span class="en">payroll automation</span><span class="zh">工资条自动化</span></span>
+          </div>
+        </article>
+      </li>
+      <li class="tl-item rv">
+        <div class="tl-when"><span class="mono">Jun – Aug 2026</span><span class="tl-place"><span class="en">Remote</span><span class="zh">远程</span></span></div>
+        <article class="card tl-card spot">
+          <p class="tl-org"><span class="en">AI Research Institute, China Electric Power Research Institute</span><span class="zh">中国电力科学研究院 · AI Research Institute</span></p>
+          <h3><span class="en">AI Evaluation &amp; Data Analytics Intern</span><span class="zh">AI 评测与数据分析实习生</span></h3>
+          <ul class="bullets">
+            <li><span class="en">Screened 8 open-source OCR tools in Python against 5 core criteria, then benchmarked 4 shortlisted candidates on 4,800+ pages of noisy scanned documents with an OmniDocBench-informed framework: accuracy, completeness, reliability, processing time and an added data-loss dimension, combining quantitative scoring with manual checks.</span><span class="zh">用 Python 按 5 项核心标准筛选 8 款开源 OCR 工具，再参考 OmniDocBench 搭建评测框架，在 4,800 多页带随机噪声的扫描文档上对 4 款入围工具做基准测试：准确率、完整性、可靠性、处理时间，外加新增的「数据丢失」维度，定量打分结合人工核验。</span></li>
+            <li><span class="en">Delivered a comparative report ranking the 4 candidates, recommending a primary and a backup, mapping each to suitable document types and outlining key risks and adoption constraints for an enterprise AI knowledge base.</span><span class="zh">交付对比报告：为 4 款工具排名，推荐主选和备选，匹配适用的文档类型，并列出关键风险与落地限制，支持企业 AI 知识库建设。</span></li>
+          </ul>
+          <div class="tl-stats">
+            <span><b class="num" data-count="8">8</b><span class="en">tools screened</span><span class="zh">款工具初筛</span></span>
+            <span><b class="num" data-count="4">4</b><span class="en">benchmarked</span><span class="zh">款深度评测</span></span>
+            <span><b class="num" data-count="4800" data-suffix="+">4,800+</b><span class="en">pages tested</span><span class="zh">页文档测试</span></span>
+          </div>
+        </article>
+      </li>
+    </ol>
+
+    <h3 class="sub-head rv"><span class="en">Leadership &amp; campus</span><span class="zh">领导力与校园经历</span></h3>
+    <div class="lead-grid" data-stagger>
+      <article class="card mini spot rv">
+        <p class="mini-when mono">Sept 2026 – <span class="en">now</span><span class="zh">至今</span></p>
+        <h4><span class="en">Edinburgh University Consulting Society</span><span class="zh">爱丁堡大学咨询协会</span></h4>
+        <p><span class="en">Foundations of Consulting Programme, working towards Consulting Associate Certification. Market sizing, MECE structuring, 2 case studies.</span><span class="zh">咨询基础项目，正在考取 Consulting Associate 认证。训练市场规模估算与 MECE 结构化，完成 2 个案例。</span></p>
+      </article>
+      <article class="card mini spot rv">
+        <p class="mini-when mono">Oct 2023 – Jun 2026</p>
+        <h4><span class="en">Maths Outreach Team</span><span class="zh">数学外展团队</span></h4>
+        <p><span class="en">Designed interactive activities for the Edinburgh Science Festival and University Open Day, reaching <b>200+</b> young people and families.</span><span class="zh">为爱丁堡科学节和大学开放日设计互动数学活动，覆盖 <b>200+</b> 名青少年及其家庭。</span></p>
+      </article>
+      <article class="card mini spot rv">
+        <p class="mini-when mono">Apr 2024 – Jan 2025</p>
+        <h4><span class="en">Media Captioning Editor · ISG</span><span class="zh">媒体字幕编辑 · 信息服务部</span></h4>
+        <p><span class="en">Edited and proofread subtitles for teaching videos, verifying terminology and timing. <b>100+</b> videos delivered on deadline.</span><span class="zh">校对教学视频字幕，核实术语、调整时间轴，按时交付 <b>100+</b> 个视频。</span></p>
+      </article>
+      <article class="card mini spot rv">
+        <p class="mini-when mono">Jan – Apr 2024</p>
+        <h4><span class="en">Students as Change Agents</span><span class="zh">Students as Change Agents</span></h4>
+        <p><span class="en">Researched how open-banking data could identify financially vulnerable communities, combining income and spending with public-health data to prioritise food access.</span><span class="zh">研究开放银行数据如何识别经济脆弱社区，提出结合收支指标与公共卫生数据，确定食物援助的优先顺序。</span></p>
+      </article>
+      <article class="card mini spot rv">
+        <p class="mini-when mono">Sept 2022 – Jun 2024</p>
+        <h4><span class="en">Programme Representative</span><span class="zh">数学与统计专业学生代表</span></h4>
+        <p><span class="en">Analysed and visualised feedback from <b>200+</b> students and presented it at Student–Staff Liaison Committee meetings.</span><span class="zh">分析并可视化 <b>200+</b> 名学生的反馈，在师生联络委员会上汇报。</span></p>
+      </article>
+    </div>
+
+    <h3 class="sub-head rv"><span class="en">Toolkit</span><span class="zh">工具箱</span></h3>
+    <div class="skills rv">
+      <div class="skill-row"><span class="skill-k"><span class="en">Programming &amp; tools</span><span class="zh">编程与工具</span></span>
+        <ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>Excel</li></ul></div>
+      <div class="skill-row"><span class="skill-k"><span class="en">Data analysis</span><span class="zh">数据分析</span></span>
+        <ul class="tags"><li>EDA</li><li><span class="en">Regression</span><span class="zh">回归</span></li><li><span class="en">Logistic regression</span><span class="zh">逻辑回归</span></li><li><span class="en">Data visualisation</span><span class="zh">数据可视化</span></li><li><span class="en">Machine learning</span><span class="zh">机器学习</span></li></ul></div>
+      <div class="skill-row"><span class="skill-k"><span class="en">Used in my projects</span><span class="zh">项目中用到</span></span>
+        <ul class="tags"><li><span class="en">Monte Carlo simulation</span><span class="zh">蒙特卡洛模拟</span></li><li><span class="en">OR-Tools routing</span><span class="zh">OR-Tools 路径优化</span></li><li><span class="en">Stochastic optimisation (SDDP)</span><span class="zh">随机优化（SDDP）</span></li><li>pandas</li><li><span class="en">Geospatial visualisation</span><span class="zh">地理空间可视化</span></li></ul></div>
+    </div>
+
+    <div class="section-asks rv">
+      <span class="qa-label"><span class="en">Ask my twin</span><span class="zh">问问分身</span></span>
+      <button class="ask-chip" type="button" data-ask="zhonghui"><span class="en">What did she do at Zhonghui?</span><span class="zh">她在 Zhonghui 做了什么？</span></button>
+      <button class="ask-chip" type="button" data-ask="cepri"><span class="en">How did she benchmark OCR tools?</span><span class="zh">她是怎么评测 OCR 工具的？</span></button>
+      <button class="ask-chip" type="button" data-ask="strength"><span class="en">What is she strongest at?</span><span class="zh">她最擅长什么？</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="sec" id="projects" data-sec="projects">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="chapter rv"><span>03</span><span class="en">Projects</span><span class="zh">项目</span></p>
+      <h2 class="rv"><span class="en">Real problems, <em>modelled</em>.</span><span class="zh">把真实问题<em>建成模型</em>。</span></h2>
+    </header>
+
+    <div class="filters rv" role="group" aria-label="Filter projects">
+      <button type="button" class="on" aria-pressed="true" data-filter="all"><span class="en">All</span><span class="zh">全部</span></button>
+      <button type="button" aria-pressed="false" data-filter="opt"><span class="en">Optimisation &amp; OR</span><span class="zh">优化与运筹</span></button>
+      <button type="button" aria-pressed="false" data-filter="data"><span class="en">Data &amp; statistics</span><span class="zh">数据与统计</span></button>
+      <button type="button" aria-pressed="false" data-filter="lead"><span class="en">Team-led</span><span class="zh">我带队的</span></button>
+    </div>
+
+    <div class="proj-grid">
+      <article class="card proj spot rv" data-cat="data lead">
+        <div class="proj-top"><span class="mono">Mar 2026</span><span class="badge award"><span class="en">Honorable Mention</span><span class="zh">荣誉提名</span></span></div>
+        <p class="proj-metric"><b class="num" data-count="15" data-suffix="×">15×</b><span class="en">emergency-visit rate vs official benchmark</span><span class="zh">急诊率是官方基准的倍数</span></p>
+        <h3><span class="en">Diabetes Patient Journey Analysis</span><span class="zh">糖尿病患者就医路径分析</span></h3>
+        <p class="proj-ctx"><span class="en">Team Leader · ASA DataFest 2026 Edinburgh</span><span class="zh">队长 · ASA DataFest 2026 爱丁堡站</span></p>
+        <p><span class="en">Four years of longitudinal data on <b>25,688</b> patients for a clinic client revealed that diabetic patients, a chronic-disease group, generated emergency visits at 15× the official benchmark.</span><span class="zh">为一家诊所分析 <b>25,688</b> 名患者四年的纵向数据，发现糖尿病这一慢病群体的急诊率是官方基准的 15 倍。</span></p>
+        <div class="proj-detail" id="pd1"><div>
+          <ul class="bullets">
+            <li><span class="en">Examined the chronic-disease care pathway to locate where routine follow-up failed and emergency capacity was being used inefficiently.</span><span class="zh">梳理慢病诊疗路径，定位常规随访在哪里断档、急诊资源在哪里被低效占用。</span></li>
+            <li><span class="en">Designed a proactive outreach proposal: impact-weighted intervention priorities turned into an actionable resource-allocation plan for the clinic's operating model.</span><span class="zh">设计主动外展方案：按影响加权排出干预优先级，转化为可执行的资源分配计划，改善诊所运营模式。</span></li>
+          </ul>
+        </div></div>
+        <div class="proj-foot">
+          <ul class="tags sm"><li><span class="en">Longitudinal data</span><span class="zh">纵向数据</span></li><li><span class="en">Healthcare ops</span><span class="zh">医疗运营</span></li></ul>
+          <button class="proj-more" type="button" aria-expanded="false" aria-controls="pd1"><span class="en">Details</span><span class="zh">详情</span><i aria-hidden="true">+</i></button>
+        </div>
+      </article>
+
+      <article class="card proj spot rv" data-cat="opt">
+        <div class="proj-top"><span class="mono">Oct 2026</span><span class="badge"><span class="en">Individual</span><span class="zh">个人项目</span></span></div>
+        <p class="proj-metric"><b class="num" data-count="16.7" data-dec="1" data-prefix="−" data-suffix="%">−16.7%</b><span class="en">expected cost vs a deterministic benchmark</span><span class="zh">期望成本（对比确定性基准）</span></p>
+        <h3><span class="en">Energy Cost Optimization under Uncertainty</span><span class="zh">不确定性下的能源成本优化</span></h3>
+        <p class="proj-ctx"><span class="en">Independent Researcher · Entrepreneurship in Mathematical Sciences</span><span class="zh">独立研究 · 数学科学创业课程</span></p>
+        <p><span class="en">Hydropower scheduling in the multi-stage stochastic optimisation framework behind SDDP, coordinating generation and reservoir storage to minimise system cost under uncertain inflows.</span><span class="zh">在 SDDP（随机对偶动态规划）背后的多阶段随机优化框架下建模水电调度，在来水不确定时协调发电与水库蓄水，使系统成本最小。</span></p>
+        <div class="proj-detail" id="pd2"><div>
+          <ul class="bullets">
+            <li><span class="en">Analysed the intertemporal trade-off between saving money with hydropower now and the future economic value of stored water.</span><span class="zh">分析跨期权衡：现在用水发电省下的钱，和把水留到未来的经济价值。</span></li>
+            <li><span class="en">Stochastic scheduling reduced expected costs by 16.7% relative to a deterministic benchmark based on average inflows.</span><span class="zh">与基于平均来水的确定性基准相比，随机调度将期望成本降低了 16.7%。</span></li>
+          </ul>
+        </div></div>
+        <div class="proj-foot">
+          <ul class="tags sm"><li>SDDP</li><li><span class="en">Stochastic optimisation</span><span class="zh">随机优化</span></li></ul>
+          <button class="proj-more" type="button" aria-expanded="false" aria-controls="pd2"><span class="en">Details</span><span class="zh">详情</span><i aria-hidden="true">+</i></button>
+        </div>
+      </article>
+
+      <article class="card proj spot rv" data-cat="opt lead">
+        <div class="proj-top"><span class="mono">Oct 2026 – <span class="en">now</span><span class="zh">至今</span></span><span class="badge live"><span class="en">Ongoing</span><span class="zh">进行中</span></span></div>
+        <p class="proj-metric"><b class="glyph-metric">P(overflow) ↓</b><span class="en">Monte Carlo risk + OR-Tools routing</span><span class="zh">蒙特卡洛风险评估 + OR-Tools 路径优化</span></p>
+        <h3><span class="en">Smart Waste Management System</span><span class="zh">智慧垃圾管理系统</span></h3>
+        <p class="proj-ctx"><span class="en">Mathematical Modelling Lead · team venture</span><span class="zh">数学建模负责人 · 团队创业项目</span></p>
+        <p><span class="en">Integrating IoT-based waste forecasting, Monte Carlo overflow-risk assessment and OR-Tools vehicle routing to minimise collection costs and overflow risk under operational constraints.</span><span class="zh">整合基于物联网的垃圾量预测、蒙特卡洛溢出风险评估和 OR-Tools 车辆路径优化，在运营约束下同时压低收运成本和溢出风险。</span></p>
+        <div class="proj-detail" id="pd3"><div>
+          <ul class="bullets">
+            <li><span class="en">Evaluated collection costs, overflow rates and fleet utilisation through simulation.</span><span class="zh">通过模拟评估收运成本、溢出率和车队利用率。</span></li>
+            <li><span class="en">Drew on established cross-industry applications of similar models to substantiate commercial feasibility and assess potential operational improvements.</span><span class="zh">借鉴同类模型在其他行业的成熟应用，论证商业可行性并评估潜在的运营改进。</span></li>
+          </ul>
+        </div></div>
+        <div class="proj-foot">
+          <ul class="tags sm"><li>Monte Carlo</li><li><span class="en">Vehicle routing</span><span class="zh">车辆路径</span></li><li>IoT</li></ul>
+          <button class="proj-more" type="button" aria-expanded="false" aria-controls="pd3"><span class="en">Details</span><span class="zh">详情</span><i aria-hidden="true">+</i></button>
+        </div>
+      </article>
+
+      <article class="card proj spot rv" data-cat="data lead">
+        <div class="proj-top"><span class="mono">Oct – Nov 2023</span><span class="badge">Python</span></div>
+        <p class="proj-metric"><b class="glyph-metric">peak ⇄ idle</b><span class="en">operational + weather data, mapped</span><span class="zh">运营数据 + 天气数据，上地图</span></p>
+        <h3><span class="en">Edinburgh Just Eat Bike Scheme Shutdown</span><span class="zh">爱丁堡 Just Eat 共享单车停运分析</span></h3>
+        <p class="proj-ctx"><span class="en">Team Leader · Geographical Data Science Project</span><span class="zh">队长 · 地理数据科学课程项目</span></p>
+        <p><span class="en">Cleaned and integrated operational and weather data in pandas; used descriptive statistics, temporal aggregation and geospatial visualisation to find peak periods and underused stations.</span><span class="zh">用 pandas 清洗并整合运营与天气数据，通过描述统计、时间聚合和地理空间可视化，找出高峰时段和利用率低的站点。</span></p>
+        <div class="proj-detail" id="pd4"><div>
+          <ul class="bullets">
+            <li><span class="en">Developed data-driven recommendations on station reallocation, capacity planning and resource optimisation for a more sustainable bike-sharing scheme with better return on investment.</span><span class="zh">提出数据驱动的建议：站点重新布局、容量规划与资源优化，让共享单车更可持续、投资回报更高。</span></li>
+          </ul>
+        </div></div>
+        <div class="proj-foot">
+          <ul class="tags sm"><li>pandas</li><li><span class="en">Geospatial</span><span class="zh">地理空间</span></li><li>EDA</li></ul>
+          <button class="proj-more" type="button" aria-expanded="false" aria-controls="pd4"><span class="en">Details</span><span class="zh">详情</span><i aria-hidden="true">+</i></button>
+        </div>
+      </article>
+
+      <article class="card proj wide spot rv" data-cat="data">
+        <div class="proj-top"><span class="mono"><span class="en">Now</span><span class="zh">现在</span></span><span class="badge live"><span class="en">In progress</span><span class="zh">进行中</span></span></div>
+        <div class="wide-inner">
+          <p class="proj-metric"><b class="glyph-metric">y = Xβ + ε</b><span class="en">many predictors, one question: better returns?</span><span class="zh">很多预测变量，一个问题：能不能更好地赚钱？</span></p>
+          <div>
+            <h3><span class="en">High-dimensional regression for asset pricing</span><span class="zh">资产定价模型的高维回归</span></h3>
+            <p><span class="en">My current research project: applying high-dimensional regression to asset pricing models, looking for an approach that delivers better returns.</span><span class="zh">我正在做的研究项目：把高维回归用在资产定价模型上，寻找能带来更好收益的方法。</span></p>
+            <ul class="tags sm"><li><span class="en">Regression</span><span class="zh">回归</span></li><li><span class="en">Asset pricing</span><span class="zh">资产定价</span></li><li><span class="en">Finance</span><span class="zh">金融</span></li></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-asks rv">
+      <span class="qa-label"><span class="en">Ask my twin</span><span class="zh">问问分身</span></span>
+      <button class="ask-chip" type="button" data-ask="datafest"><span class="en">What was the DataFest project?</span><span class="zh">DataFest 项目是什么？</span></button>
+      <button class="ask-chip" type="button" data-ask="sddp"><span class="en">How did she cut energy costs by 16.7%?</span><span class="zh">她如何把能源成本降低 16.7%？</span></button>
+      <button class="ask-chip" type="button" data-ask="waste"><span class="en">What's the smart waste project?</span><span class="zh">智慧垃圾管理项目是什么？</span></button>
+      <button class="go-chip" type="button" data-go="contact"><span class="en">Get in touch</span><span class="zh">联系她</span> →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIFE ============ -->
+<section class="sec life" id="life" data-sec="life">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="chapter rv"><span>04</span><span class="en">Life</span><span class="zh">生活</span></p>
+      <h2 class="rv"><span class="en">Off the clock, <em>on beat</em>.</span><span class="zh">下课以后，<em>踩着节拍</em>。</span></h2>
+      <p class="sec-intro rv"><span class="en">Outside of maths I'm a pop-music devotee, a dancer in rehearsal, a fan of everything beautiful, and always up for a trip or a hike.</span><span class="zh">数学之外，我是流行音乐爱好者、正在排练的舞者、一切美好事物的粉丝，也随时准备出发去旅行和徒步。</span></p>
+    </header>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>K-pop</span><i>✦</i><span>Cantopop</span><i>✦</i><span>Choreography</span><i>✦</i><span>Makeup</span><i>✦</i><span>Outfits</span><i>✦</i><span>Photography</span><i>✦</i><span>Hiking</span><i>✦</i><span>Travel</span><i>✦</i><span>Comebacks</span><i>✦</i>
+      <span>K-pop</span><i>✦</i><span>Cantopop</span><i>✦</i><span>Choreography</span><i>✦</i><span>Makeup</span><i>✦</i><span>Outfits</span><i>✦</i><span>Photography</span><i>✦</i><span>Hiking</span><i>✦</i><span>Travel</span><i>✦</i><span>Comebacks</span><i>✦</i>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="life-grid">
+      <!-- Music -->
+      <article class="card music spot rv">
+        <div class="music-head">
+          <div class="vinyl" aria-hidden="true"><span>C</span></div>
+          <div>
+            <p class="card-kicker"><span class="en">Music</span><span class="zh">音乐</span> <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+            <h3><span class="en">Pop, in every language.</span><span class="zh">每种语言的流行乐。</span></h3>
+          </div>
+        </div>
+        <p><span class="en">I keep up with every K-pop comeback, album and new choreography, but my playlist goes well beyond K-pop.</span><span class="zh">K-pop 的每次回归、每张专辑、每支新编舞我都会追，但我的歌单远不止 K-pop。</span></p>
+        <ol class="playlist">
+          <li class="fav"><span class="pl-n mono">01</span><span class="pl-k">K-pop</span><span class="pl-v"><span class="en">Park Jihyo (TWICE), my favourite</span><span class="zh">朴志效（TWICE），我的本命</span></span><span class="pl-heart" aria-hidden="true">♥</span></li>
+          <li><span class="pl-n mono">02</span><span class="pl-k">Cantopop</span><span class="pl-v"><span class="en">Joey Yung 容祖儿 · Eason Chan 陈奕迅</span><span class="zh">容祖儿 · 陈奕迅</span></span></li>
+          <li><span class="pl-n mono">03</span><span class="pl-k"><span class="en">Western pop</span><span class="zh">欧美流行</span></span><span class="pl-v"><span class="en">and plenty more</span><span class="zh">还有很多很多</span></span></li>
+        </ol>
+      </article>
+
+      <!-- Dance ticket -->
+      <article class="ticket rv tilt" aria-label="Now rehearsing: dance cover show">
+        <div class="ticket-main">
+          <p class="card-kicker"><span class="en">Now rehearsing</span><span class="zh">排练中</span></p>
+          <h3><span class="en">Dance cover show</span><span class="zh">翻跳舞台</span></h3>
+          <ol class="setlist">
+            <li><span class="mono">01</span><b>Kiss n Tell</b><span>aespa</span></li>
+            <li><span class="mono">02</span><b>Gasoline</b><span>KEY</span></li>
+          </ol>
+          <span class="stamp"><span class="en">In rehearsal</span><span class="zh">排练中</span></span>
+        </div>
+        <div class="ticket-stub" aria-hidden="true">
+          <span class="mono">ADMIT ONE</span>
+          <span class="stub-no mono">No.2026</span>
+        </div>
+      </article>
+
+      <!-- Style text -->
+      <article class="card note-card spot rv">
+        <p class="card-kicker"><span class="en">Style &amp; beauty</span><span class="zh">美妆与时尚</span></p>
+        <h3><span class="en">Everything about beauty.</span><span class="zh">关于美的一切。</span></h3>
+        <p><span class="en">Outfits, makeup, photography and fashion. I'm into all of it, and I love putting a look together for a night out.</span><span class="zh">穿搭、妆容、摄影和时尚，我全都喜欢，也很享受为一次出门搭配一整套造型。</span></p>
+        <ul class="tags sm"><li><span class="en">Outfits</span><span class="zh">穿搭</span></li><li><span class="en">Makeup</span><span class="zh">妆容</span></li><li><span class="en">Photography</span><span class="zh">摄影</span></li><li><span class="en">Fashion</span><span class="zh">时尚</span></li></ul>
+      </article>
+
+      <figure class="ph rv" data-idx="0">
+        <button type="button" class="ph-btn" data-en-label="Open photo: night-out outfit" data-zh-label="查看照片：夜晚穿搭" aria-label="Open photo">
+          <img src="assets/photos/night-out.jpg" width="960" height="1440" loading="lazy" alt="Chenyi at night in a sheer embroidered top, white wide-leg trousers and a woven bag">
+        </button>
+        <figcaption><span class="ph-tag"><span class="en">Style</span><span class="zh">穿搭</span></span><span class="cap"><span class="en">Night-out layers: sheer top, wide trousers.</span><span class="zh">夜晚出门：透纱上衣配阔腿裤。</span></span></figcaption>
+      </figure>
+
+      <figure class="ph rv" data-idx="1">
+        <button type="button" class="ph-btn" data-en-label="Open photo: cosy photo edit" data-zh-label="查看照片：温柔拼贴" aria-label="Open photo">
+          <img src="assets/photos/cosy.jpg" width="960" height="1439" loading="lazy" alt="Playful photo collage: Chenyi in a cream jumper inside an oval frame, with a Winnie-the-Pooh bear and balloons">
+        </button>
+        <figcaption><span class="ph-tag"><span class="en">Photography</span><span class="zh">摄影</span></span><span class="cap"><span class="en">Soft light, playful frames.</span><span class="zh">柔光，和俏皮的画框。</span></span></figcaption>
+      </figure>
+
+      <!-- Travel text -->
+      <article class="card note-card spot rv">
+        <p class="card-kicker"><span class="en">Travel &amp; sport</span><span class="zh">旅行与运动</span></p>
+        <h3><span class="en">Happiest outdoors.</span><span class="zh">最喜欢待在户外。</span></h3>
+        <p><span class="en">I love travelling and staying active: hiking up green hills, canyoning through waterfalls, and finding a view over the sea.</span><span class="zh">我喜欢旅行和运动：爬上绿色的山坡、在瀑布间溯溪、找一个能看海的地方。</span></p>
+        <ul class="tags sm"><li><span class="en">Hiking</span><span class="zh">徒步</span></li><li><span class="en">Canyoning</span><span class="zh">溯溪</span></li><li><span class="en">Travel</span><span class="zh">旅行</span></li></ul>
+      </article>
+
+      <figure class="ph rv" data-idx="2">
+        <button type="button" class="ph-btn" data-en-label="Open photo: hiking" data-zh-label="查看照片：徒步" aria-label="Open photo">
+          <img src="assets/photos/hike.jpg" width="960" height="1440" loading="lazy" alt="Chenyi making a peace sign on a grassy hill trail under a bright blue sky">
+        </button>
+        <figcaption><span class="ph-tag"><span class="en">Hiking</span><span class="zh">徒步</span></span><span class="cap"><span class="en">Up in the hills, peace sign ready.</span><span class="zh">在山间，随时比耶。</span></span></figcaption>
+      </figure>
+
+      <figure class="ph rv" data-idx="3">
+        <button type="button" class="ph-btn" data-en-label="Open photo: canyoning" data-zh-label="查看照片：溯溪" aria-label="Open photo">
+          <img src="assets/photos/waterfall.jpg" width="960" height="1440" loading="lazy" alt="Chenyi in a helmet hanging from a bamboo pole over a pool beneath a waterfall">
+        </button>
+        <figcaption><span class="ph-tag"><span class="en">Sport</span><span class="zh">运动</span></span><span class="cap"><span class="en">Canyoning: literally hanging around.</span><span class="zh">溯溪：真的「挂」在那儿了。</span></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="section-asks rv">
+      <span class="qa-label"><span class="en">Ask my twin</span><span class="zh">问问分身</span></span>
+      <button class="ask-chip" type="button" data-ask="kpop"><span class="en">Who's her favourite K-pop idol?</span><span class="zh">她最喜欢的 K-pop 爱豆是谁？</span></button>
+      <button class="ask-chip" type="button" data-ask="music"><span class="en">What music does she listen to?</span><span class="zh">她平时听什么音乐？</span></button>
+      <button class="ask-chip" type="button" data-ask="dance"><span class="en">What is she dancing to right now?</span><span class="zh">她最近在排什么舞？</span></button>
+      <button class="ask-chip" type="button" data-ask="sport"><span class="en">What sports does she do?</span><span class="zh">她喜欢什么运动？</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASK ============ -->
+<section class="sec alt" id="ask" data-sec="ask">
+  <div class="wrap">
+    <header class="sec-head center">
+      <p class="chapter rv"><span>05</span><span class="en">AI twin</span><span class="zh">AI 分身</span></p>
+      <h2 class="rv"><span class="en">Still curious? <em>Ask me.</em></span><span class="zh">还想了解？<em>直接问我。</em></span></h2>
+      <p class="sec-intro rv"><span class="en">My AI twin answers in first person, in English or Chinese, using only my CV and bio. If something isn't in there, it says it doesn't know.</span><span class="zh">我的 AI 分身会用第一人称回答，中英文都可以，内容只来自我的简历和自我介绍。资料里没有的，它会直接说不知道。</span></p>
+    </header>
+
+    <div class="ask-panel card rv">
+      <form class="ask-form" id="askInline" autocomplete="off">
+        <label class="sr-only" for="askInlineIn"><span class="en">Your question</span><span class="zh">你的问题</span></label>
+        <input id="askInlineIn" type="text" maxlength="300" data-en-ph="Ask anything about me…" data-zh-ph="想问我什么都可以…" placeholder="Ask anything about me…">
+        <button class="btn primary" type="submit"><span class="en">Ask</span><span class="zh">提问</span> <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="ask-groups">
+        <div>
+          <h4><span class="en">For recruiters</span><span class="zh">给招聘方</span></h4>
+          <button class="ask-chip" type="button" data-ask="strength"><span class="en">What is she strongest at?</span><span class="zh">她最擅长什么？</span></button>
+          <button class="ask-chip" type="button" data-ask="experience"><span class="en">What internships has she done?</span><span class="zh">她做过哪些实习？</span></button>
+          <button class="ask-chip" type="button" data-ask="skills"><span class="en">What's her tech stack?</span><span class="zh">她会哪些技术工具？</span></button>
+          <button class="ask-chip" type="button" data-ask="career"><span class="en">What opportunities is she looking for?</span><span class="zh">她在寻找什么样的机会？</span></button>
+        </div>
+        <div>
+          <h4><span class="en">For fellow quants</span><span class="zh">给量化同好</span></h4>
+          <button class="ask-chip" type="button" data-ask="research"><span class="en">What is Chenyi researching?</span><span class="zh">Chenyi 在研究什么？</span></button>
+          <button class="ask-chip" type="button" data-ask="finance"><span class="en">How does she connect maths and finance?</span><span class="zh">她怎么把数学和金融结合？</span></button>
+          <button class="ask-chip" type="button" data-ask="sddp"><span class="en">How did she cut energy costs by 16.7%?</span><span class="zh">她如何把能源成本降低 16.7%？</span></button>
+          <button class="ask-chip" type="button" data-ask="coursework"><span class="en">Which courses is she taking?</span><span class="zh">她修了哪些课？</span></button>
+        </div>
+        <div>
+          <h4><span class="en">For music &amp; style friends</span><span class="zh">给音乐与时尚同好</span></h4>
+          <button class="ask-chip" type="button" data-ask="kpop"><span class="en">Who's her favourite K-pop idol?</span><span class="zh">她最喜欢的 K-pop 爱豆是谁？</span></button>
+          <button class="ask-chip" type="button" data-ask="dance"><span class="en">What is she dancing to right now?</span><span class="zh">她最近在排什么舞？</span></button>
+          <button class="ask-chip" type="button" data-ask="beauty"><span class="en">Is she into fashion and makeup?</span><span class="zh">她喜欢时尚和美妆吗？</span></button>
+          <button class="ask-chip" type="button" data-ask="travel"><span class="en">Does she like travelling?</span><span class="zh">她喜欢旅行吗？</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact" data-sec="contact">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="chapter rv"><span>06</span><span class="en">Contact</span><span class="zh">联系</span></p>
+      <h2 class="rv big"><span class="en">Let's <em>talk</em>.</span><span class="zh"><em>聊聊</em>吧。</span></h2>
+      <p class="sec-intro rv"><span class="en">I'd love to meet people who are passionate about finance and business, curious about quantitative methods, or just as into K-pop and beauty as I am.</span><span class="zh">我很想认识对金融和商业充满热情、对量化方法感兴趣，或者和我一样喜欢 K-pop 和美的事物的朋友。</span></p>
+    </header>
+    <div class="contact-grid" data-stagger>
+      <div class="card contact-card spot rv">
+        <span class="card-kicker"><span class="en">Email</span><span class="zh">邮箱</span></span>
+        <a class="contact-link" href="mailto:cyi7117@outlook.com">cyi7117@outlook.com</a>
+        <button class="copy-btn" type="button" data-copy="cyi7117@outlook.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+          <span class="en">Copy</span><span class="zh">复制</span>
+        </button>
+      </div>
+      <div class="card contact-card spot rv">
+        <span class="card-kicker">LinkedIn</span>
+        <a class="contact-link" href="https://www.linkedin.com/in/chenyihe/" target="_blank" rel="noopener">in/chenyihe <span aria-hidden="true">↗</span></a>
+        <span class="muted small"><span class="en">Let's connect</span><span class="zh">欢迎互关</span></span>
+      </div>
+      <div class="card contact-card spot rv">
+        <span class="card-kicker"><span class="en">Based</span><span class="zh">所在地</span></span>
+        <span class="contact-link plain"><span class="en">Edinburgh, UK</span><span class="zh">英国 · 爱丁堡</span></span>
+        <span class="muted small"><span class="en">University of Edinburgh</span><span class="zh">爱丁堡大学</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 Chenyi He (Shirley)</span>
+    <span class="muted"><span class="en">Made with maths, music and a lot of CSS.</span><span class="zh">用数学、音乐和很多 CSS 做成。</span></span>
+    <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span> ↑</a>
+  </div>
+</footer>
+
+<!-- ============ AI TWIN ============ -->
+<div class="twin-hint" id="twinHint" hidden>
+  <span class="hint-label"><span class="en">Ask my AI twin</span><span class="zh">问问我的 AI 分身</span></span>
+  <button type="button" class="hint-q" id="hintQ"></button>
+  <button type="button" class="hint-x" id="hintX" data-en-label="Dismiss" data-zh-label="关闭提示" aria-label="Dismiss">×</button>
+</div>
+<button class="twin-fab" id="twinFab" type="button" aria-controls="twin" aria-expanded="false" data-en-label="Ask my AI twin" data-zh-label="问我的 AI 分身" aria-label="Ask my AI twin">
+  <span class="fab-face" aria-hidden="true">C</span>
+  <span class="fab-label"><span class="en">Ask my twin</span><span class="zh">问我的分身</span></span>
+</button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="twin" id="twin" role="dialog" aria-modal="true" aria-labelledby="twinTitle" aria-hidden="true" inert tabindex="-1">
+  <header class="twin-head">
+    <span class="fab-face" aria-hidden="true">C</span>
+    <div class="twin-who">
+      <h2 id="twinTitle"><span class="en">Chenyi's AI twin</span><span class="zh">Chenyi 的 AI 分身</span></h2>
+      <p><i class="dot" aria-hidden="true"></i><span class="en">Knowledge base · answers only from my CV &amp; bio</span><span class="zh">知识库模式 · 只根据简历和自我介绍回答</span></p>
+    </div>
+    <button class="icon-btn" id="twinReset" type="button" data-en-label="Start over" data-zh-label="重新开始" aria-label="Start over">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg>
+    </button>
+    <button class="icon-btn" id="twinClose" type="button" data-en-label="Close" data-zh-label="关闭" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="twin-log" id="twinLog" aria-live="polite"></div>
+  <form class="twin-form" id="twinForm" autocomplete="off">
+    <label class="sr-only" for="twinIn"><span class="en">Your question</span><span class="zh">你的问题</span></label>
+    <textarea id="twinIn" rows="1" maxlength="300" data-en-ph="Ask in English or 中文…" data-zh-ph="用中文或 English 提问…" placeholder="Ask in English or 中文…"></textarea>
+    <button class="send" type="submit" data-en-label="Send" data-zh-label="发送" aria-label="Send">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+  <p class="twin-note"><span class="en">Answers are written from my CV and bio, so nothing is made up. For anything important, email the real me.</span><span class="zh">回答都来自我的简历和自我介绍，不会编造。重要的事请直接给本人发邮件。</span></p>
+</aside>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-btn lb-close" type="button" data-en-label="Close" data-zh-label="关闭" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" data-en-label="Previous photo" data-zh-label="上一张" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" type="button" data-en-label="Next photo" data-zh-label="下一张" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/kb.js"></script>
+<script src="js/main.js"></script>
+<script src="js/twin.js"></script>
+</body>
+</html>

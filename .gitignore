@@ -1,0 +1,8 @@
+# Private source material (CV contains phone number) — never publish
+materials/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
