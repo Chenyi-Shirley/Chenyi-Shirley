@@ -83,6 +83,9 @@ html[data-lang="zh"] body { letter-spacing: .01em; }
 html[data-lang="zh"] h1, html[data-lang="zh"] h2, html[data-lang="zh"] h3 { font-family: "Noto Serif SC", var(--serif); letter-spacing: 0; }
 
 /* ---------- Base ---------- */
+/* The hidden attribute must always win over component display rules
+   (e.g. .lightbox{display:grid}); otherwise invisible overlays block clicks. */
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
